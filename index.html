@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essência da Carmen • Personal Chef</title>
+<meta name="theme-color" content="#0b0b0b">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A24B;--gold2:#E6C77A;--bg:#0b0b0b;--card:#151515;--txt:#f3f3f3;--mut:#a9a9a9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Montserrat,sans-serif;padding-bottom:110px}
+header{text-align:center;padding:30px 16px 20px;border-bottom:1px solid #2a2a2a}
+.emb{width:150px;height:150px;border:2px solid var(--gold);border-radius:50%;margin:0 auto 12px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.emb .hat{font-size:28px}
+.emb small{font-size:9px;letter-spacing:3px;color:var(--gold)}
+h1{font-family:'Great Vibes',cursive;color:var(--gold);font-size:30px;font-weight:400;line-height:1}
+.sub{letter-spacing:5px;font-size:12px;margin-top:6px}
+.val{font-size:10px;letter-spacing:3px;color:var(--mut);margin-top:6px}
+.val b{color:var(--gold)}
+.slogan{font-family:'Great Vibes',cursive;color:var(--gold2);font-size:22px;margin-top:10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid #222}
+nav button{flex:none;background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 14px;border-radius:20px;font-family:inherit;font-size:13px;cursor:pointer}
+nav button.on{background:var(--gold);color:#000}
+main{max-width:900px;margin:auto;padding:16px}
+h2{font-family:'Great Vibes',cursive;color:var(--gold);font-weight:400;font-size:32px;margin:18px 0 10px}
+h3{color:var(--gold);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin:22px 0 8px}
+.box{background:var(--card);border:1px solid #2a2a2a;border-radius:12px;padding:14px;margin-bottom:12px}
+.pk{display:grid;gap:8px}
+.pk label,.opt label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid #2a2a2a;border-radius:10px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.dish{background:var(--card);border:1px solid #2a2a2a;border-radius:10px;padding:12px;cursor:pointer;transition:.2s}
+.dish:hover{border-color:var(--gold)}
+.dish.sel{border-color:var(--gold);background:#1f1a0e}
+.dish .n{font-size:14px}
+.dish .i{font-size:11px;color:var(--mut);margin-top:5px}
+.dish .warn{font-size:11px;color:#e88;margin-top:4px}
+.check{float:right;color:var(--gold)}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid var(--gold);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:9}
+.bar .t{font-size:13px}.bar .t b{color:var(--gold);font-size:16px}
+.btn{background:var(--gold);color:#000;border:none;padding:12px 18px;border-radius:24px;font-weight:600;font-family:inherit;cursor:pointer}
+.btn.o{background:none;color:var(--gold);border:1px solid var(--gold)}
+ul.list{list-style:none}
+ul.list li{padding:8px 0;border-bottom:1px dashed #2a2a2a;display:flex;gap:10px;font-size:14px}
+ul.list li input{accent-color:var(--gold)}
+ul.list li.done span{text-decoration:line-through;color:var(--mut)}
+.tag{font-size:11px;color:var(--mut);margin-left:auto}
+.info p,.info li{font-size:14px;line-height:1.6;color:#ddd}
+.info ul{padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px;border-bottom:1px solid #2a2a2a}td:last-child{text-align:right;color:var(--gold)}
+.hide{display:none}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:10px 18px;border-radius:20px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<header>
+  <div class="emb"><div class="hat">👨‍🍳🥄</div><h1>Essência da<br>Carmen</h1><small>PERSONAL CHEF</small></div>
+  <div class="sub">PERSONAL CHEF</div>
+  <div class="val">SABOR <b>•</b> CARINHO <b>•</b> QUALIDADE</div>
+  <div class="slogan">Refeições que cuidam de você e da sua família! ♡</div>
+</header>
+
+<nav id="tabs">
+  <button data-t="cardapio" class="on">Cardápio</button>
+  <button data-t="lista">Lista de Compras</button>
+  <button data-t="info">Atendimento</button>
+  <button data-t="chef">Sobre a Chef</button>
+</nav>
+
+<main>
+<section id="cardapio">
+  <h2>Monte seu cardápio</h2>
+  <div class="box pk" id="pacotes"></div>
+  <div class="box opt">
+    <label><span>🛒 Taxa de mercado (a chef faz as compras)</span><span><input type="checkbox" id="mercado"> + R$ 70</span></label>
+    <label style="margin-top:8px"><span>🏠 Produção na cozinha da chef (retirada no dia anterior)</span><span><input type="checkbox" id="cozinha"> + R$ 50</span></label>
+  </div>
+  <div class="box" style="font-size:13px;color:var(--mut)">💡 Sugestão para 8 preparações: 3 proteínas • 2 carboidratos • 1 legumes • 1 lanche • 1 massa, escondidinho, lasanha, panqueca ou risoto.</div>
+  <div id="menu"></div>
+</section>
+
+<section id="lista" class="hide">
+  <h2>Lista de compras</h2>
+  <div class="box" style="font-size:13px;color:var(--mut)">🌿 Todos os temperos são naturais: sem conservantes, sem temperos artificiais e sem aditivos. Cada opção inclui aproximadamente 2 kg de proteína.</div>
+  <div id="listaOut"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn" onclick="enviarWhats()">Enviar pelo WhatsApp</button>
+    <button class="btn o" onclick="copiar()">Copiar lista</button>
+  </div>
+</section>
+
+<section id="info" class="hide info">
+  <h2>Informações do atendimento</h2>
+  <h3>Agendamento e reserva</h3>
+  <div class="box"><p>Primeiro, marcamos a data. Após a confirmação, é necessário o pagamento de <b>50% do valor da diária</b> para reservar o horário.</p></div>
+  <h3>Valores</h3>
+  <div class="box"><table>
+    <tr><td>5 opções de cardápio</td><td>R$ 350 + Uber</td></tr>
+    <tr><td>8 opções de cardápio</td><td>R$ 450 + Uber</td></tr>
+    <tr><td>8 opções conforme plano da nutricionista</td><td>R$ 500 + Uber</td></tr>
+    <tr><td>Taxa de mercado</td><td>R$ 70 + Uber</td></tr>
+    <tr><td>Produção na cozinha da chef</td><td>+ R$ 50</td></tr>
+    <tr><td>Hora excedente</td><td>R$ 30/hora</td></tr>
+  </table></div>
+  <h3>Local da produção</h3>
+  <div class="box"><p>Na casa do cliente ou na cozinha da chef (+R$ 50). Na cozinha da chef, o cliente busca as refeições no dia anterior à data combinada, com tudo finalizado. As marmitas e embalagens são responsabilidade do cliente.</p></div>
+  <h3>Deslocamento / Uber</h3>
+  <div class="box"><ul><li>TICEN → residência do cliente ou bairros mais próximos</li><li>TICAN → bairros mais próximos do Norte da Ilha</li><li>Centro de Palhoça → bairros mais próximos</li></ul><p>Atendimento em toda a Grande Florianópolis.</p></div>
+  <h3>Horários</h3>
+  <div class="box"><table><tr><td>5 opções</td><td>10h às 16h</td></tr><tr><td>8 opções</td><td>10h às 18h30</td></tr></table>
+  <p style="margin-top:8px">Duração média de 7 a 9 horas, com intervalo de cerca de 30 minutos para almoço. Se passar do horário, é cobrado R$ 30 por hora excedente.</p></div>
+  <h3>Quantidade e produção</h3>
+  <div class="box"><ul><li>Cada opção: aproximadamente 2 kg de proteína</li><li>Lasanha, escondidinho e panqueca: aproximadamente 1 a 2 unidades</li><li>Marmitas individuais ou vasilhas maiores</li><li>Não sirvo almoço durante o atendimento, mas posso preparar algo simples</li></ul></div>
+  <h3>No dia da produção ✔</h3>
+  <div class="box"><ul><li>Ingredientes separados</li><li>Local limpo e organizado</li><li>Proteínas descongelando na geladeira</li><li>Feijão de molho, quando solicitado</li><li>Alimentos prontos ou pré-prontos conforme a receita, quando necessário</li><li>Fogão disponível e em condições de uso</li></ul><p>Ao final, o fogão é deixado limpo e as louças usadas são lavadas.</p></div>
+  <h3>Pagamento</h3>
+  <div class="box"><p>Pix: <b>Carmen Lúcia Tavares Maciel</b><br>Chave: (48) 99108-0136</p></div>
+</section>
+
+<section id="chef" class="hide info">
+  <h2>Sobre a Chef</h2>
+  <div class="box"><p>Sou <b>Carmen Maciel</b>, trabalho há mais de 15 anos na cozinha e atuo como Personal Chef há mais de 3 anos e meio. Meu objetivo é proporcionar refeições saborosas, organizadas e personalizadas para cada cliente, sempre priorizando qualidade, praticidade e comida caseira feita com carinho.</p></div>
+  <h3>Ingredientes e qualidade</h3>
+  <div class="box"><p>Todos os temperos são naturais. Não utilizo conservantes nem temperos artificiais: alho, cebola, páprica doce, páprica defumada, açafrão, orégano, manjericão, alecrim, tomilho, salsa, alho-poró e lemon pepper.</p></div>
+  <h3>Contato</h3>
+  <div class="box"><p>📱 WhatsApp: (48) 99108-0136<br>📸 Instagram: @carmenmaciel.cozinha<br>📍 Toda a Grande Florianópolis</p>
+  <p style="margin-top:10px;font-family:'Great Vibes',cursive;font-size:24px;color:var(--gold)">Com carinho, Carmen Maciel</p></div>
+</section>
+</main>
+
+<div class="bar">
+  <div class="t"><span id="cont">0/8 pratos</span><br><b id="totalEl">R$ 450</b> <span style="font-size:11px;color:var(--mut)">+ Uber</span></div>
+  <button class="btn" onclick="abrir('lista')">Ver lista 🛒</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TEMPEROS=["Alho","Cebola","Páprica doce","Páprica defumada","Açafrão","Orégano","Manjericão","Alecrim","Tomilho","Salsa","Alho-poró","Lemon pepper","Sal","Sal grosso","Pimenta-do-reino","Cebolinha","Louro","Noz-moscada","Coentro"];
+
+/* PRATOS: "Nome | proteína principal | ingredientes;separados;por;ponto e vírgula | aviso" */
+const PRATOS={
+"Proteínas — Carnes":[
+"Carne assada de panela com batata ou sem|Lagarto ou acém|Batata;Cebola;Alho;Tomate;Louro;Páprica defumada;Sal;Pimenta-do-reino;Azeite",
+"Tatu de panela recheado com cenoura e calabresa|Tatu (lagarto)|Cenoura;Linguiça calabresa;Cebola;Alho;Tomate;Louro;Páprica doce;Sal;Pimenta-do-reino",
+"Bife à parmegiana|Bife (patinho ou coxão mole)|Ovos;Farinha de trigo;Farinha de rosca;Queijo muçarela;Tomate;Cebola;Alho;Manjericão;Orégano;Óleo;Sal",
+"Bife a rolê|Bife (coxão mole)|Cenoura;Bacon;Linguiça calabresa;Cebola;Alho;Tomate;Salsa;Sal;Pimenta-do-reino",
+"Isca de carne acebolada com ou sem pimentões|Alcatra em tiras|Cebola;Pimentão (opcional);Alho;Sal;Pimenta-do-reino;Azeite",
+"Estrogonofe de carne|Alcatra ou filé mignon|Creme de leite;Champignon;Tomate;Cebola;Alho;Mostarda;Páprica doce;Sal;Manteiga",
+"Rocambole de carne recheado|Carne moída|Presunto;Queijo muçarela;Ovos;Farinha de rosca;Cebola;Alho;Salsa;Sal",
+"Bife acebolado|Bife (contrafilé ou patinho)|Cebola;Alho;Sal;Pimenta-do-reino;Azeite",
+"Fraldinha assada de forno com cebola caramelizada|Fraldinha|Cebola;Açúcar mascavo;Alho;Alecrim;Sal grosso;Pimenta-do-reino;Azeite",
+"Almôndega ao molho sugo|Carne moída|Ovos;Farinha de rosca;Tomate;Cebola;Alho;Manjericão;Salsa;Sal;Azeite",
+"Isca de filé mignon ao molho madeira|Filé mignon|Vinho madeira;Champignon;Manteiga;Farinha de trigo;Cebola;Alho;Sal;Pimenta-do-reino",
+"Carne moída com legumes|Carne moída|Cenoura;Abobrinha;Vagem;Tomate;Cebola;Alho;Salsa;Sal",
+"Medalhão ao molho de mostarda|Filé mignon (medalhões)|Bacon;Mostarda;Creme de leite;Manteiga;Alho;Cebola;Sal;Pimenta-do-reino",
+"Vaca atolada|Costela bovina|Aipim;Tomate;Cebola;Alho;Louro;Páprica defumada;Cebolinha;Salsa;Sal"],
+"Proteínas — Frango":[
+"Sobrecoxa ensopada|Sobrecoxa|Batata;Cenoura;Tomate;Cebola;Alho;Açafrão;Salsa;Sal",
+"Frango empanado na farinha panko (cru e porcionado)|Filé de peito de frango|Farinha panko;Ovos;Farinha de trigo;Alho;Lemon pepper;Sal",
+"Frango recheado com queijo minas e rúcula ou espinafre com molho sugo|Filé de peito de frango|Queijo minas;Rúcula ou espinafre;Tomate;Cebola;Alho;Manjericão;Sal;Azeite",
+"Isca de frango com cebola e pimentões ou sem|Filé de peito de frango|Cebola;Pimentão (opcional);Alho;Páprica doce;Sal;Azeite",
+"Estrogonofe de frango com ou sem cogumelos|Filé de peito de frango|Creme de leite;Champignon (opcional);Tomate;Cebola;Alho;Mostarda;Páprica doce;Sal",
+"Frango xadrez|Filé de peito de frango|Pimentão verde;Pimentão vermelho;Pimentão amarelo;Cebola;Amendoim;Shoyu;Amido de milho;Alho;Gengibre",
+"Cubos de frango com legumes|Filé de peito de frango|Brócolis;Cenoura;Abobrinha;Cebola;Alho;Açafrão;Sal;Azeite",
+"Filé de frango grelhado|Filé de peito de frango|Limão;Alho;Lemon pepper;Páprica doce;Sal;Azeite",
+"Sobrecoxa assada com laranja e batatas|Sobrecoxa|Laranja;Batata;Alho;Alecrim;Tomilho;Sal;Azeite"],
+"Peixes e Suínos":[
+"Filé de tilápia grelhado|Filé de tilápia|Limão;Alho;Lemon pepper;Salsa;Sal;Azeite",
+"Tilápia ao molho de queijo|Filé de tilápia|Creme de leite;Queijo muçarela;Queijo parmesão;Limão;Alho;Sal",
+"Tilápia ao molho de camarão estilo moqueca|Filé de tilápia|Camarão;Leite de coco;Azeite de dendê;Tomate;Pimentão;Cebola;Alho;Coentro;Limão;Sal",
+"Pernil suíno assado ao molho de laranja|Pernil suíno|Laranja;Alho;Cebola;Alecrim;Louro;Sal;Pimenta-do-reino",
+"Costelinha suína assada com cebola caramelizada|Costelinha suína|Cebola;Açúcar mascavo;Alho;Páprica defumada;Limão;Sal",
+"Suíno desfiado na cerveja preta|Paleta ou pernil suíno|Cerveja preta;Cebola;Alho;Páprica defumada;Louro;Açúcar mascavo;Sal"],
+"Escondidinhos, Massas e Preparações":[
+"Escondidinho de batata-doce com carne moída|Carne moída|Batata-doce;Queijo muçarela;Tomate;Cebola;Alho;Manteiga;Leite;Sal",
+"Escondidinho de batata inglesa com carne desfiada|Acém ou músculo|Batata;Queijo muçarela;Leite;Manteiga;Tomate;Cebola;Alho;Sal",
+"Escondidinho de abóbora cabotiá com carne seca ou carne desfiada|Carne seca ou acém|Abóbora cabotiá;Queijo muçarela;Manteiga;Cebola;Alho;Cebolinha;Sal",
+"Lasanha bolonhesa|Carne moída|Massa de lasanha;Presunto;Queijo muçarela;Tomate;Leite;Farinha de trigo;Manteiga;Cebola;Alho;Noz-moscada;Sal",
+"Lasanha de frango|Peito de frango (desfiar)|Massa de lasanha;Queijo muçarela;Creme de leite;Leite;Farinha de trigo;Manteiga;Tomate;Cebola;Alho;Sal",
+"Panqueca tradicional ou massa de espinafre|Carne moída ou frango|Farinha de trigo;Ovos;Leite;Espinafre (opcional);Queijo muçarela;Tomate;Cebola;Alho;Sal"],
+"Risotos":[
+"Risoto de camarão|Camarão|Arroz arbóreo;Vinho branco;Queijo parmesão;Manteiga;Cebola;Alho;Salsa;Caldo de legumes caseiro",
+"Risoto de alho-poró|-|Arroz arbóreo;Alho-poró;Vinho branco;Queijo parmesão;Manteiga;Cebola;Caldo de legumes caseiro",
+"Risoto de limão siciliano|-|Arroz arbóreo;Limão siciliano;Vinho branco;Queijo parmesão;Manteiga;Cebola;Caldo de legumes caseiro|⚠ Não pode ir para congelamento",
+"Risoto de legumes|-|Arroz arbóreo;Cenoura;Abobrinha;Ervilha;Brócolis;Queijo parmesão;Manteiga;Cebola;Caldo de legumes caseiro",
+"Risoto de funghi|-|Arroz arbóreo;Funghi seco;Vinho branco;Queijo parmesão;Manteiga;Cebola;Alho;Caldo de legumes caseiro",
+"Risoto de filé mignon|Filé mignon|Arroz arbóreo;Vinho tinto;Queijo parmesão;Manteiga;Cebola;Alho;Caldo de legumes caseiro",
+"Risoto quatro queijos|-|Arroz arbóreo;Queijo parmesão;Queijo muçarela;Queijo gorgonzola;Requeijão;Manteiga;Cebola;Caldo de legumes caseiro"],
+"Molhos":[
+"Molho funghi|-|Funghi seco;Creme de leite;Manteiga;Cebola;Alho;Sal",
+"Molho quatro queijos|-|Queijo parmesão;Queijo muçarela;Queijo gorgonzola;Requeijão;Leite;Manteiga;Noz-moscada",
+"Molho bolonhesa|Carne moída|Tomate;Cebola;Alho;Cenoura;Manjericão;Orégano;Sal;Azeite",
+"Molho da chef|-|Tomate;Creme de leite;Cebola;Alho;Manjericão;Páprica doce;Sal;Azeite",
+"Molho sugo|-|Tomate;Cebola;Alho;Manjericão;Orégano;Sal;Azeite"],
+"Carboidratos e Acompanhamentos":[
+"Lentilha|-|Lentilha;Cebola;Alho;Louro;Bacon (opcional);Sal",
+"Feijão carioca, preto ou vermelho|-|Feijão (carioca, preto ou vermelho);Cebola;Alho;Louro;Sal",
+"Polenta cremosa|-|Fubá;Leite;Manteiga;Queijo parmesão;Sal",
+"Purê de batata inglesa|-|Batata;Leite;Manteiga;Noz-moscada;Sal",
+"Purê de abóbora cabotiá|-|Abóbora cabotiá;Manteiga;Alho;Sal",
+"Purê de aipim|-|Aipim;Leite;Manteiga;Sal",
+"Purê de batata-doce|-|Batata-doce;Manteiga;Sal",
+"Arroz branco|-|Arroz branco;Alho;Cebola;Sal;Óleo",
+"Arroz colorido|-|Arroz branco;Cenoura;Ervilha;Milho;Pimentão;Alho;Cebola;Sal",
+"Arroz integral|-|Arroz integral;Alho;Cebola;Sal;Azeite",
+"Arroz nutritivo|-|Arroz integral;Cenoura;Brócolis;Couve;Abobrinha;Alho;Cebola;Açafrão;Sal",
+"Legumes salteados|-|Brócolis;Cenoura;Vagem;Abobrinha;Alho;Sal;Azeite",
+"Legumes assados|-|Abóbora;Cenoura;Batata-doce;Cebola roxa;Abobrinha;Alecrim;Sal;Azeite"],
+"Opções de Lanche":[
+"Torta de frango|Peito de frango (desfiar)|Farinha de trigo;Ovos;Leite;Óleo;Fermento químico;Milho;Tomate;Cebola;Alho;Requeijão;Sal",
+"Torta fitness|Peito de frango (desfiar)|Aveia;Ovos;Iogurte natural;Fermento químico;Cenoura;Tomate;Cebola;Sal",
+"Hambúrguer artesanal (cru e porcionado)|Carne moída (acém/fraldinha)|Cebola;Alho;Sal;Pimenta-do-reino",
+"Bolinho de frango com batata-doce e cenoura ralada|Peito de frango|Batata-doce;Cenoura;Ovos;Aveia;Cebola;Alho;Cebolinha;Sal",
+"Bolinha de carne com abóbora cabotiá|Carne moída|Abóbora cabotiá;Ovos;Farinha de rosca;Cebola;Alho;Salsa;Sal",
+"Quibe recheado (cru para assar)|Carne moída (patinho)|Trigo para quibe;Queijo muçarela ou requeijão;Cebola;Hortelã;Alho;Sal;Azeite"],
+"Sobremesas":[
+"Mousse de limão|-|Leite condensado;Creme de leite;Limão",
+"Mousse de maracujá|-|Leite condensado;Creme de leite;Maracujá",
+"Cuca de banana com doce de leite|-|Banana;Doce de leite;Farinha de trigo;Açúcar;Ovos;Leite;Manteiga;Fermento químico;Canela",
+"Bolo de cenoura com ganache ou sem|-|Cenoura;Ovos;Óleo;Açúcar;Farinha de trigo;Fermento químico;Chocolate meio amargo (ganache);Creme de leite (ganache)",
+"Bolo de chocolate|-|Farinha de trigo;Chocolate em pó;Açúcar;Ovos;Leite;Óleo;Fermento químico",
+"Bolo de milho|-|Milho;Fubá;Ovos;Leite;Óleo;Açúcar;Fermento químico",
+"Bolo fitness|-|Aveia;Banana;Ovos;Cacau em pó;Mel;Fermento químico"]
+};
+
+const PACOTES=[{id:5,n:"5 opções de cardápio",v:350,h:"10h às 16h"},{id:8,n:"8 opções de cardápio",v:450,h:"10h às 18h30"},{id:"n",n:"8 opções conforme plano da nutricionista",v:500,h:"10h às 18h30"}];
+let pacote=PACOTES[1], sel=new Set(), feitos=new Set();
+const $=id=>document.getElementById(id);
+const lim=()=>pacote.id===5?5:8;
+const brl=v=>"R$ "+v.toLocaleString("pt-BR");
+const parse=s=>{const[n,p,i,w]=s.split("|");return{n,p:p==="-"?null:p,i:i.split(";"),w}};
+const ALL=Object.values(PRATOS).flat().map(parse);
+
+function renderPacotes(){
+  $("pacotes").innerHTML=PACOTES.map((p,k)=>`<label><span><input type="radio" name="pk" ${p===pacote?"checked":""} onchange="setPk(${k})"> <span>${p.n}<br><small style="color:#888">${p.h}</small></span></span><b style="color:var(--gold)">${brl(p.v)}</b></label>`).join("");
+}
+function setPk(k){pacote=PACOTES[k];if(sel.size>lim()){sel=new Set([...sel].slice(0,lim()));toast("Seleção ajustada ao novo pacote")}render()}
+
+function renderMenu(){
+  let idx=0;
+  $("menu").innerHTML=Object.entries(PRATOS).map(([cat,arr])=>`<h3>${cat}</h3><div class="grid">${arr.map(()=>{const d=ALL[idx],k=idx++;const on=sel.has(d.n);
+    return `<div class="dish ${on?"sel":""}" onclick="toggle(${k})"><span class="check">${on?"✔":"+"}</span><div class="n">${d.n}</div><div class="i">${d.p?d.p+" • ":""}${d.i.filter(x=>!TEMPEROS.includes(x)).slice(0,4).join(", ")}…</div>${d.w?`<div class="warn">${d.w}</div>`:""}</div>`}).join("")}</div>`).join("");
+}
+function toggle(k){const n=ALL[k].n;if(sel.has(n))sel.delete(n);else{if(sel.size>=lim())return toast(`Seu pacote permite ${lim()} pratos`);sel.add(n)}render()}
+
+function total(){return pacote.v+($("mercado").checked?70:0)+($("cozinha").checked?50:0)}
+function montarLista(){
+  const ds=ALL.filter(d=>sel.has(d.n)),prot={},ing={},tmp={};
+  ds.forEach(d=>{if(d.p)prot[d.p]=(prot[d.p]||0)+2;d.i.forEach(x=>{const alvo=TEMPEROS.includes(x)?tmp:ing;(alvo[x]=alvo[x]||[]).push(d.n)})});
+  return{ds,prot,ing,tmp};
+}
+const ord=o=>Object.keys(o).sort((a,b)=>a.localeCompare(b,"pt"));
+let ITENS=[];
+function renderLista(){
+  const{ds,prot,ing,tmp}=montarLista();
+  if(!ds.length){$("listaOut").innerHTML='<div class="box">Selecione pratos no cardápio para gerar a lista de compras. 🍽️</div>';return}
+  ITENS=[];
+  const li=(k,tag)=>{const j=ITENS.push(k)-1;return `<li class="${feitos.has(k)?"done":""}"><input type="checkbox" ${feitos.has(k)?"checked":""} onchange="marca(${j})"><span>${k}</span><span class="tag">${tag}</span></li>`};
+  const mc=$("mercado").checked,cz=$("cozinha").checked;
+  $("listaOut").innerHTML=`<div class="box"><h3 style="margin-top:0">Pratos escolhidos (${ds.length}/${lim()})</h3><ul class="list">${ds.map(d=>`<li>🍽️ <span>${d.n}${d.w?` <small style="color:#e88">${d.w}</small>`:""}</span></li>`).join("")}</ul></div>
+  <div class="box"><h3 style="margin-top:0">🥩 Proteínas</h3><ul class="list">${ord(prot).map(k=>li(k,"≈ "+prot[k]+" kg")).join("")||"<li>—</li>"}</ul></div>
+  <div class="box"><h3 style="margin-top:0">🥕 Ingredientes</h3><ul class="list">${ord(ing).map(k=>li(k,ing[k].length>1?ing[k].length+" pratos":"")).join("")}</ul></div>
+  <div class="box"><h3 style="margin-top:0">🌿 Temperos naturais</h3><p style="font-size:12px;color:#888">Sem conservantes, sem temperos artificiais e sem aditivos</p><ul class="list">${ord(tmp).map(k=>li(k,tmp[k].length>1?tmp[k].length+" pratos":"")).join("")}</ul></div>
+  <div class="box"><table><tr><td>${pacote.n}</td><td>${brl(pacote.v)}</td></tr>${mc?"<tr><td>Taxa de mercado</td><td>R$ 70</td></tr>":""}${cz?"<tr><td>Produção na cozinha da chef</td><td>R$ 50</td></tr>":""}<tr><td><b>Total</b></td><td><b>${brl(total())} + Uber</b></td></tr><tr><td>Sinal para reserva (50%)</td><td>${brl(total()/2)}</td></tr></table></div>`;
+}
+function marca(j){const k=ITENS[j];feitos.has(k)?feitos.delete(k):feitos.add(k);renderLista()}
+
+function texto(){
+  const{ds,prot,ing,tmp}=montarLista();
+  return `*Essência da Carmen • Pedido*\n${pacote.n}\n\n*Pratos:*\n${ds.map(d=>"• "+d.n).join("\n")}\n\n*Proteínas:*\n${ord(prot).map(k=>`• ${k} (≈${prot[k]} kg)`).join("\n")}\n\n*Ingredientes:*\n${ord(ing).map(k=>"• "+k).join("\n")}\n\n*Temperos naturais:*\n${ord(tmp).map(k=>"• "+k).join("\n")}\n\n${$("mercado").checked?"✔ Taxa de mercado\n":""}${$("cozinha").checked?"✔ Produção na cozinha da chef\n":""}*Total: ${brl(total())} + Uber*\nSinal 50%: ${brl(total()/2)}`;
+}
+function enviarWhats(){if(!sel.size)return toast("Selecione os pratos primeiro");window.open("https://wa.me/5548991080136?text="+encodeURIComponent(texto()))}
+function copiar(){if(!sel.size)return toast("Selecione os pratos primeiro");navigator.clipboard.writeText(texto().replace(/\*/g,"")).then(()=>toast("Lista copiada! ✔"))}
+
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function abrir(t){document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide",s.id!==t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));if(t==="lista")renderLista();scrollTo(0,0)}
+$("tabs").onclick=e=>{if(e.target.dataset.t)abrir(e.target.dataset.t)};
+$("mercado").onchange=$("cozinha").onchange=render;
+
+function render(){renderPacotes();renderMenu();$("cont").textContent=`${sel.size}/${lim()} pratos`;$("totalEl").textContent=brl(total())}
+render();
+</script>
+</body>
+</html>
